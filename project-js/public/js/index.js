@@ -66,32 +66,31 @@ const signUp = () => {
   }
 
   while (true) {
-    password = prompt("create your password:");
+
+    password = prompt("Enter your password:");
+
+    if (password === null) return;
+
+    if (
+        password.trim() !== password ||
+        password.includes(" ") ||
+        password.length < 7 ||
+        !/[@#\-+*/]/.test(password)
+    ) {
+        alert("Invalid password! Try again.");
+        continue;
+    }
+
+    alert("Password valid!");
+    break;
+
 
     
        
-     if ( password.trim() !== password ||
-      password.includes(" ") ||
-      password.length <= 7 ||
-      !/[@#\-+*/]/.test(password)) {
-        alert("Invalid password! Try again.");
-        return
-
-        
-      }else{
-        alert('password valid')
-      break;
-      
-    }
-    
-
    
-      
-      
-    
-
   }
-
+    
+        
   while (true) {
     confirmPassword = prompt("Confirm your password:");
 
@@ -205,4 +204,5 @@ const menu = () => {
 };
 
 menu();
+
 
