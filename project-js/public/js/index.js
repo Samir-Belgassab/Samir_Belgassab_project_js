@@ -29,7 +29,7 @@ const signUp = () => {
       break;
     }
 
-    alert("Invalid name! Try again.");
+    alert("invalid name try again.");
   }
 
   
@@ -72,14 +72,16 @@ const signUp = () => {
        
      if ( password.trim() !== password ||
       password.includes(" ") ||
-      password.length < 7 ||
+      password.length <= 7 ||
       !/[@#\-+*/]/.test(password)) {
-       alert('password valid')
-       break;
-    }else{
+        alert("Invalid password! Try again.");
+        return
+
+        
+      }else{
+        alert('password valid')
+      break;
       
-      alert("Invalid password! Try again.");
-      return
     }
     
 
@@ -109,10 +111,54 @@ const signUp = () => {
   users.push(newUser);
   console.log(users);
 
+
   alert("Registration successful!");
+  
 };
 
+const login = () => {
 
+    if (users.length === 0) {
+        alert("No registered users. Please sign up first.");
+        return;
+    }
+
+    let currentUser;
+
+    
+    while (!currentUser) {
+
+        let  emailInput = prompt("Enter your email:");
+
+        if (emailInput === null) return;
+
+       let email = emailInput.trim().toLowerCase();
+
+        currentUser = users.find(user => user.email === email);
+
+        if (!currentUser) {
+            alert("Email not found! Try again.");
+        }
+    }
+
+    
+    while (true) {
+
+        let password = prompt("Enter your password:");
+
+        if (password === null) return;
+
+        if (password === currentUser.password) {
+            break;
+        }
+
+        alert("Incorrect password! Try again.");
+    }
+
+    alert('Welcome' + currentUser.name);
+
+    return currentUser;
+};
 
 
 
@@ -146,10 +192,11 @@ const menu = () => {
       case "Login":
         login();
         break;
-      case "2":
-      case "login":
-      case "Login":
-        login();
+      case "3":
+    case "changePassword":
+    case "change password":
+    case "Change Password":
+        changePassword();
         break;
       default:
         alert("Invalid choice!");
@@ -158,3 +205,4 @@ const menu = () => {
 };
 
 menu();
+
